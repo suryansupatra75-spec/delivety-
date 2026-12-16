@@ -264,7 +264,7 @@ class _VectorMapPainter extends CustomPainter {
 
     // Animated driver progress marker on TrackingScreen
     if (driverProgress != null) {
-      final t = driverProgress!.clamp(0.0, 1.0);
+      final t = driverProgress!.clamp(0.0, 1.0).toDouble();
       final pos = _quadraticPoint(pickup, control, dropoff, t);
       canvas.drawCircle(
         pos,

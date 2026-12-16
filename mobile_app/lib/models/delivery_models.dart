@@ -300,7 +300,7 @@ class VehicleQuote {
   final String currency;
 
   int get estimatedTripMinutes =>
-      (distanceKm * 2.8 + 4).round().clamp(8, 95);
+      (distanceKm * 2.8 + 4).round().clamp(8, 95).toInt();
 
   factory VehicleQuote.fromJson(Map<String, dynamic> json) {
     final breakdownMap =
