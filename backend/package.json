@@ -1,0 +1,14 @@
+{
+  "name": "dropjet-backend",
+  "version": "1.0.0",
+  "description": "DropJet on-demand delivery backend API",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

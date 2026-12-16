@@ -1,0 +1,18 @@
+# Node / Backend
+node_modules/
+npm-debug.log*
+.env
+
+# Flutter / Dart
+mobile_app/.dart_tool/
+mobile_app/.packages
+mobile_app/build/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

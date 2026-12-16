@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="DropJet App Icon">
+  <title>DropJet App Icon</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Square Launcher Background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#334155" stroke-width="3" opacity="0.6"/>
+
+  <!-- Clean 3-Facet Geometric Parcel Cube (Separated Negative-Space Seams) -->
+  <!-- Top Facet -->
+  <polygon points="212,174 316,232 212,290 108,232" fill="#6366F1"/>
+  <!-- Left Facet -->
+  <polygon points="102,244 206,302 206,418 102,360" fill="#4F46E5"/>
+  <!-- Right Facet -->
+  <polygon points="218,302 322,244 322,360 218,418" fill="#3730A3"/>
+
+  <!-- Cleanly Separated Signal Amber Jet Arrow Launching Top-Right -->
+  <polygon points="424,88 300,126 350,152 376,202" fill="url(#amberGrad)"/>
+
+  <!-- Clean Rounded Motion Trail Bars -->
+  <line x1="256" y1="158" x2="296" y2="142" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/>
+  <line x1="280" y1="186" x2="318" y2="170" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+</svg>
