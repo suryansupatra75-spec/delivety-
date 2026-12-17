@@ -57,6 +57,11 @@ void main() {
     testWidgets(
         'navigates Home -> Quote (promo & payment) -> Tracking (POD & rating)',
         (tester) async {
+      tester.view.physicalSize = const Size(412, 915);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       final client = DropJetApiClient(offlineOnly: true);
       await tester.pumpWidget(DropJetApp(apiClient: client));
       await tester.pump(const Duration(milliseconds: 100));
@@ -66,9 +71,12 @@ void main() {
       expect(find.text('Home'), findsOneWidget);
       expect(find.text('Warehouse'), findsOneWidget);
       expect(find.text('Add Stop'), findsOneWidget);
-      expect(find.text('See Vehicles & Prices'), findsOneWidget);
 
-      await tester.tap(find.text('See Vehicles & Prices'));
+      final quotesCta = find.text('See Vehicles & Prices');
+      await tester.scrollUntilVisible(quotesCta, 200);
+      expect(quotesCta, findsOneWidget);
+
+      await tester.tap(quotesCta);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
