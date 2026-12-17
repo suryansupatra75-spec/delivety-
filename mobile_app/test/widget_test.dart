@@ -57,7 +57,7 @@ void main() {
     testWidgets(
         'navigates Home -> Quote (promo & payment) -> Tracking (POD & rating)',
         (tester) async {
-      tester.view.physicalSize = const Size(412, 915);
+      tester.view.physicalSize = const Size(412, 1400);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
