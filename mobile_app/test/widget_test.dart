@@ -73,7 +73,11 @@ void main() {
       expect(find.text('Add Stop'), findsOneWidget);
 
       final quotesCta = find.text('See Vehicles & Prices');
-      await tester.scrollUntilVisible(quotesCta, 200);
+      await tester.scrollUntilVisible(
+        quotesCta,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(quotesCta, findsOneWidget);
 
       await tester.tap(quotesCta);
@@ -86,11 +90,14 @@ void main() {
       expect(find.text('UPI'), findsOneWidget);
 
       // Apply DROPJET20 promo code
+      await tester.ensureVisible(find.byType(TextField));
       await tester.enterText(find.byType(TextField), 'DROPJET20');
+      await tester.ensureVisible(find.text('Apply'));
       await tester.tap(find.text('Apply'));
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('Applied'), findsOneWidget);
 
+      await tester.ensureVisible(find.textContaining('Book DropJet'));
       await tester.tap(find.textContaining('Book DropJet'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
