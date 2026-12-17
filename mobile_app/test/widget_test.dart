@@ -111,7 +111,7 @@ void main() {
       await tester.scrollUntilVisible(
         simBtn,
         200,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: find.byType(Scrollable).last,
       );
       expect(simBtn, findsOneWidget);
 
