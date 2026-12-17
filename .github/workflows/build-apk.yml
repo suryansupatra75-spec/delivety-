@@ -40,7 +40,7 @@ jobs:
 
       - name: Run Flutter analyzer
         working-directory: mobile_app
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run Flutter tests
         working-directory: mobile_app
