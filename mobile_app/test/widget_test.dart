@@ -116,14 +116,27 @@ void main() {
       expect(simBtn, findsOneWidget);
 
       // Advance simulated order from DRIVER_ASSIGNED -> DELIVERED (4 steps)
+      await tester.drag(
+        find.byType(Scrollable).last,
+        const Offset(0, -250),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
       for (var i = 0; i < 4; i++) {
         final btn = find.text('Simulate Next Step');
-        await tester.ensureVisible(btn);
         await tester.tap(btn);
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      expect(find.text('Photo Proof of Delivery (POD)'), findsOneWidget);
+      final podFinder = find.text('Photo Proof of Delivery (POD)');
+      if (podFinder.evaluate().isEmpty) {
+        await tester.drag(
+          find.byType(Scrollable).last,
+          const Offset(0, 300),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(podFinder, findsOneWidget);
       expect(find.text('Rate your DropJet Partner'), findsOneWidget);
     });
 
