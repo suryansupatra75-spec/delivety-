@@ -514,7 +514,10 @@ class _VehicleTierCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
                           tier.displayName,
@@ -524,8 +527,7 @@ class _VehicleTierCard extends StatelessWidget {
                             color: DropJetColors.deepSlate,
                           ),
                         ),
-                        if (isBestValue && !isOverweight) ...[
-                          const SizedBox(width: 6),
+                        if (isBestValue && !isOverweight)
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 6,
@@ -544,7 +546,6 @@ class _VehicleTierCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                        ],
                       ],
                     ),
                     const SizedBox(height: 2),

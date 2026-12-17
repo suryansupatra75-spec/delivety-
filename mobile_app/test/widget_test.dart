@@ -106,7 +106,14 @@ void main() {
       expect(find.text('DELIVERY OTP'), findsOneWidget);
       expect(find.text('Call Driver'), findsOneWidget);
       expect(find.text('Share Live Link'), findsOneWidget);
-      expect(find.text('Simulate Next Step'), findsOneWidget);
+
+      final simBtn = find.text('Simulate Next Step');
+      await tester.scrollUntilVisible(
+        simBtn,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(simBtn, findsOneWidget);
 
       // Advance simulated order from DRIVER_ASSIGNED -> DELIVERED (4 steps)
       for (var i = 0; i < 4; i++) {
